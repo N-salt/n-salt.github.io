@@ -1,22 +1,795 @@
-<!doctype html>
-<html lang="ko">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171719">
-  <title>노티나무</title>
-  <style>
-    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #111113; color: #f4f1e8; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; }
-    main { width: min(100% - 40px, 520px); text-align: center; }
-    h1 { font-size: 2rem; }
-    p { color: #b9b8c0; line-height: 1.7; }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>노티나무</h1>
-    <p>노티나무 일정 공유 링크를 열기 위한 페이지입니다.<br>공유받은 링크를 누르면 앱에서 일정을 등록할 수 있어요.</p>
-  </main>
-</body>
-</html>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>NaCl Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500;700&family=Outfit:wght@300;400;500;600&display=swap">
+<style>
+/* Layout: quiet two-column hero (text left, pixel salt shaker right), then three calm sections on a cool off-white ground.
+   Palette comes straight from the logo: ink, slate cap, pale glass blue, salt grey. */
+:root {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --fg: #282831;
+  --muted: #606070;
+  --line: #e1e6ef;
+  --accent: #97cbff;
+  --accent-soft: #dbedff;
+  --accent-ink: #2f6ea8;
+  --grain: #8fb9e6;
+  --glow: rgba(151, 203, 255, 0.38);
+  --btn-bg: #282831;
+  --btn-fg: #f5f7fb;
+  --l-o: #282831;
+  --l-c: #606070;
+  --l-s: #43434f;
+  --l-t: #97cbff;
+  --l-g: #dbedff;
+  --l-k: #abbdcf;
+  --font-display: "Outfit", "Noto Sans KR", system-ui, sans-serif;
+  --font-body: "Noto Sans KR", "Outfit", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14151b;
+    --surface: #1b1c24;
+    --fg: #e9ecf4;
+    --muted: #9b9eb0;
+    --line: #2a2c38;
+    --accent: #97cbff;
+    --accent-soft: #232a38;
+    --accent-ink: #97cbff;
+    --grain: #97cbff;
+    --glow: rgba(151, 203, 255, 0.16);
+    --btn-bg: #e9ecf4;
+    --btn-fg: #14151b;
+    --l-o: #3d3e4d;
+    --l-c: #70728a;
+    --l-s: #51536a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14151b;
+  --surface: #1b1c24;
+  --fg: #e9ecf4;
+  --muted: #9b9eb0;
+  --line: #2a2c38;
+  --accent: #97cbff;
+  --accent-soft: #232a38;
+  --accent-ink: #97cbff;
+  --grain: #97cbff;
+  --glow: rgba(151, 203, 255, 0.16);
+  --btn-bg: #e9ecf4;
+  --btn-fg: #14151b;
+  --l-o: #3d3e4d;
+  --l-c: #70728a;
+  --l-s: #51536a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.75;
+  font-weight: 400;
+  word-break: keep-all;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--bg);
+}
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; border-radius: 4px; }
+
+.wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+/* logo colours */
+.l-o { fill: var(--l-o); }
+.l-c { fill: var(--l-c); }
+.l-s { fill: var(--l-s); }
+.l-t { fill: var(--l-t); }
+.l-g { fill: var(--l-g); }
+.l-k { fill: var(--l-k); }
+svg.logo { shape-rendering: crispEdges; display: block; }
+
+/* header */
+.site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.4s ease;
+}
+.site-header.scrolled { border-bottom-color: var(--line); }
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.01em; }
+.brand svg { width: 18px; height: 29px; transition: transform 0.5s var(--ease); }
+.brand:hover svg { transform: translateY(-2px) rotate(-4deg); }
+.nav { display: flex; gap: clamp(14px, 4vw, 30px); }
+.nav a {
+  position: relative;
+  font-size: 0.9rem;
+  color: var(--muted);
+  padding-block: 6px;
+  transition: color 0.3s ease;
+}
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
+}
+.nav a:hover { color: var(--fg); }
+.nav a:hover::after { transform: scaleX(1); }
+.progress {
+  position: absolute;
+  left: 0; bottom: -1px;
+  height: 2px; width: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0.9;
+}
+
+/* hero */
+.hero { position: relative; overflow: hidden; }
+#grains { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero .wrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  padding-block: clamp(48px, 9vw, 112px) clamp(56px, 10vw, 128px);
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.eyebrow i {
+  width: 8px; height: 8px;
+  background: var(--accent);
+  display: inline-block;
+  animation: blink 3.2s ease-in-out infinite;
+}
+@keyframes blink { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.3rem, 6.4vw, 4.3rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin: 22px 0 22px;
+  text-wrap: balance;
+}
+h1 em { font-style: normal; color: var(--accent-ink); font-weight: 500; }
+.lede { max-width: 30em; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.1rem); margin: 0 0 34px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--btn-bg);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  cursor: pointer;
+  transition: transform 0.45s var(--ease), box-shadow 0.45s ease, background 0.3s ease, color 0.3s ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgba(40, 40, 49, 0.45); }
+.btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--muted); box-shadow: none; }
+.link-arrow { color: var(--muted); font-size: 0.92rem; transition: color 0.3s ease; }
+.link-arrow span { display: inline-block; transition: transform 0.5s var(--ease); }
+.link-arrow:hover { color: var(--fg); }
+.link-arrow:hover span { transform: translateY(3px); }
+
+.rise { animation: rise 1s var(--ease) both; animation-delay: calc(var(--i, 0) * 110ms + 120ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.fade { animation: fade 1.6s ease both; animation-delay: 0.3s; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1;
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  --px: 0; --py: 0;
+}
+.stage .glow {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow), transparent 68%);
+  animation: breathe 9s ease-in-out infinite;
+}
+.stage .ring {
+  position: absolute;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  animation: breathe 9s ease-in-out infinite;
+}
+.stage .ring.r1 { inset: 12%; }
+.stage .ring.r2 { inset: 0; animation-delay: -4.5s; opacity: 0.7; }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+.par { transform: translate(calc(var(--px) * 10px), calc(var(--py) * 8px)); transition: transform 0.7s var(--ease); }
+.par svg { width: clamp(110px, 17vw, 168px); height: auto; animation: float 7s ease-in-out infinite; filter: drop-shadow(0 18px 22px rgba(40, 40, 49, 0.12)); }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+.cap { animation: cap 9s ease-in-out infinite; transition: transform 0.6s var(--ease); }
+@keyframes cap { 0%, 84%, 100% { transform: translateY(0); } 90% { transform: translateY(-0.38px); } }
+.grain { animation: twinkle 4.2s ease-in-out infinite; }
+.grain.a { animation-delay: 0s; } .grain.b { animation-delay: -0.9s; } .grain.c { animation-delay: -1.8s; }
+.grain.d { animation-delay: -2.6s; } .grain.e { animation-delay: -3.4s; }
+@keyframes twinkle { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+/* sections */
+section { padding-block: clamp(64px, 10vw, 128px); }
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.label::before { content: ""; width: 8px; height: 8px; background: var(--accent); display: inline-block; }
+h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin: 0 0 22px;
+  text-wrap: balance;
+}
+p { margin: 0 0 1.1em; text-wrap: pretty; }
+.muted { color: var(--muted); }
+
+.reveal {
+  opacity: 0.35;
+  transform: translateY(18px);
+  transition: opacity 1s var(--ease), transform 1s var(--ease);
+  transition-delay: calc(var(--d, 0) * 100ms);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* about */
+.about .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+.about .copy { max-width: 32em; }
+.readings {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(22px, 4vw, 34px);
+  min-width: 0;
+}
+.readings .word { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; padding-bottom: 20px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.readings .sym { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1.1; letter-spacing: -0.01em; }
+.readings .chem { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+.readings .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.rd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 14px 16px;
+  margin-inline: -16px;
+  border-radius: 12px;
+  color: var(--muted);
+  transition: background 0.8s var(--ease), color 0.8s var(--ease), transform 0.8s var(--ease);
+}
+.rd .name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 400; }
+.rd .note { font-size: 0.82rem; }
+.rd.on { background: var(--accent-soft); color: var(--fg); transform: translateX(6px); }
+.rd.on .name { color: var(--accent-ink); font-weight: 500; }
+
+/* approach */
+.approach .head { max-width: 34em; margin-bottom: clamp(32px, 5vw, 56px); }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 28px 26px 30px;
+  min-width: 0;
+  transition: transform 0.6s var(--ease), border-color 0.4s ease, box-shadow 0.6s ease, opacity 1s var(--ease);
+}
+.card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 18px 36px -24px rgba(47, 110, 168, 0.5); }
+.card.reveal:hover { transform: translateY(-4px); }
+.card h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; margin: 22px 0 10px; letter-spacing: -0.01em; }
+.card p { color: var(--muted); font-size: 0.95rem; margin: 0; }
+.icon { display: grid; gap: 3px; width: max-content; }
+.icon .r { display: flex; gap: 3px; }
+.icon .p { width: 9px; height: 9px; background: transparent; }
+.icon .p.on { background: var(--accent-ink); opacity: 0.85; animation: px 4.4s ease-in-out infinite; animation-delay: calc(var(--k) * 90ms); }
+@keyframes px { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+/* contact */
+.contact .box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(28px, 6vw, 64px);
+  position: relative;
+  overflow: hidden;
+}
+.contact .box::after {
+  content: "";
+  position: absolute;
+  right: -80px; top: -80px;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow), transparent 70%);
+  animation: breathe 9s ease-in-out infinite;
+  pointer-events: none;
+}
+.contact .box > * { position: relative; z-index: 1; }
+.mail {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.25rem, 4.6vw, 2.4rem);
+  letter-spacing: -0.01em;
+  margin: 8px 0 26px;
+  overflow-wrap: anywhere;
+  user-select: all;
+  -webkit-user-select: all;
+}
+.contact .actions { gap: 12px; }
+.copy-btn .ok { display: none; }
+.copy-btn.done .ok { display: inline; }
+.copy-btn.done .idle { display: none; }
+
+footer { border-top: 1px solid var(--line); padding-block: 28px; }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.85rem; }
+footer .brand { font-size: 0.95rem; color: var(--fg); }
+footer .brand svg { width: 15px; height: 24px; }
+
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .stage { margin: 8px 0 0; max-width: 300px; }
+  .about .wrap { grid-template-columns: minmax(0, 1fr); }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .nav { gap: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="nacl-mark" viewBox="4 2 8 13">
+    <rect class="l-c" x="5" y="2" width="6" height="1"/>
+    <rect class="l-c" x="4" y="3" width="8" height="2"/>
+    <rect class="l-c" x="5" y="5" width="6" height="1"/>
+    <rect class="l-s" x="4" y="5" width="1" height="1"/>
+    <rect class="l-s" x="11" y="5" width="1" height="1"/>
+    <rect class="l-s" x="5" y="6" width="6" height="1"/>
+    <rect class="l-o" x="4" y="6" width="1" height="7"/>
+    <rect class="l-o" x="11" y="6" width="1" height="7"/>
+    <rect class="l-o" x="4" y="13" width="2" height="1"/>
+    <rect class="l-o" x="10" y="13" width="2" height="1"/>
+    <rect class="l-o" x="6" y="14" width="4" height="1"/>
+    <rect class="l-t" x="5" y="7" width="6" height="1"/>
+    <rect class="l-t" x="5" y="8" width="1" height="1"/>
+    <rect class="l-t" x="10" y="8" width="1" height="1"/>
+    <rect class="l-g" x="5" y="9" width="6" height="4"/>
+    <rect class="l-g" x="6" y="8" width="4" height="1"/>
+    <rect class="l-g" x="6" y="13" width="4" height="1"/>
+    <rect class="l-k" x="7" y="9" width="1" height="1"/>
+    <rect class="l-k" x="6" y="10" width="1" height="1"/>
+    <rect class="l-k" x="8" y="10" width="1" height="1"/>
+    <rect class="l-k" x="9" y="11" width="1" height="1"/>
+    <rect class="l-k" x="7" y="12" width="1" height="1"/>
+  </symbol>
+</svg>
+
+<header class="site-header" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="NaCl Studio 홈">
+      <svg class="logo" viewBox="4 2 8 13" aria-hidden="true"><use href="#nacl-mark"/></svg>
+      <span>NaCl Studio</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#about">소개</a>
+      <a href="#approach">방향</a>
+      <a href="#contact">문의</a>
+    </nav>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main>
+  <div class="hero">
+    <canvas id="grains" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="intro">
+        <div class="eyebrow rise" style="--i:0"><i></i>Game Studio · 나크르 스튜디오</div>
+        <h1 class="rise" style="--i:1">같은 것도<br><em>다르게</em> 봅니다.</h1>
+        <p class="lede rise" style="--i:2">NaCl Studio는 게임을 만드는 스튜디오입니다. 누구에게나 '소금'인 글자를 우리는 '나크르'라고 읽습니다. 익숙한 것을 조금 다르게 보면, 새로운 놀이가 시작됩니다.</p>
+        <div class="actions rise" style="--i:3">
+          <a class="btn" href="#contact" data-scroll>문의하기</a>
+          <a class="link-arrow" href="#about" data-scroll>소개 보기 <span>↓</span></a>
+        </div>
+      </div>
+
+      <div class="stage fade" id="stage" aria-hidden="true">
+        <div class="glow"></div>
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+        <div class="par">
+          <svg class="logo" viewBox="4 2 8 13">
+            <g class="cap">
+              <rect class="l-c" x="5" y="2" width="6" height="1"/>
+              <rect class="l-c" x="4" y="3" width="8" height="2"/>
+              <rect class="l-c" x="5" y="5" width="6" height="1"/>
+              <rect class="l-s" x="4" y="5" width="1" height="1"/>
+              <rect class="l-s" x="11" y="5" width="1" height="1"/>
+            </g>
+            <rect class="l-s" x="5" y="6" width="6" height="1"/>
+            <rect class="l-o" x="4" y="6" width="1" height="7"/>
+            <rect class="l-o" x="11" y="6" width="1" height="7"/>
+            <rect class="l-o" x="4" y="13" width="2" height="1"/>
+            <rect class="l-o" x="10" y="13" width="2" height="1"/>
+            <rect class="l-o" x="6" y="14" width="4" height="1"/>
+            <rect class="l-t" x="5" y="7" width="6" height="1"/>
+            <rect class="l-t" x="5" y="8" width="1" height="1"/>
+            <rect class="l-t" x="10" y="8" width="1" height="1"/>
+            <rect class="l-g" x="5" y="9" width="6" height="4"/>
+            <rect class="l-g" x="6" y="8" width="4" height="1"/>
+            <rect class="l-g" x="6" y="13" width="4" height="1"/>
+            <rect class="l-k grain a" x="7" y="9" width="1" height="1"/>
+            <rect class="l-k grain b" x="6" y="10" width="1" height="1"/>
+            <rect class="l-k grain c" x="8" y="10" width="1" height="1"/>
+            <rect class="l-k grain d" x="9" y="11" width="1" height="1"/>
+            <rect class="l-k grain e" x="7" y="12" width="1" height="1"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="copy reveal">
+        <div class="label">About</div>
+        <h2>NaCl, 읽는 법은 하나가 아니에요</h2>
+        <p>NaCl은 식탁에서는 소금이고, 교과서에서는 염화나트륨입니다. 같은 글자인데 읽는 사람에 따라 전혀 다른 이름이 되죠. 우리는 이것을 '나크르'라고 읽기로 했습니다.</p>
+        <p class="muted">게임도 그렇다고 생각합니다. 익숙한 규칙, 흔한 소재라도 어디서 바라보느냐에 따라 전혀 다른 재미가 나옵니다. NaCl Studio는 그 시선의 차이를 게임으로 만듭니다.</p>
+      </div>
+
+      <div class="readings reveal" style="--d:2" aria-label="NaCl을 읽는 세 가지 방법">
+        <div class="word">
+          <span class="sym">NaCl</span>
+          <span class="chem">Na 11 + Cl 17 · 58.44 g/mol</span>
+        </div>
+        <ul class="list">
+          <li class="rd" data-i="0"><span class="name">소금</span><span class="note">식탁 위의 이름</span></li>
+          <li class="rd" data-i="1"><span class="name">염화나트륨</span><span class="note">교과서의 이름</span></li>
+          <li class="rd on" data-i="2"><span class="name">나크르</span><span class="note">우리가 부르는 이름</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="approach" id="approach">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="label">Approach</div>
+        <h2>게임을 만드는 방식</h2>
+        <p class="muted">어떤 게임이든 지키려는 기준은 같습니다. 세 가지를 붙들고 하나씩 만들어 갑니다.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal" style="--d:0">
+          <div class="icon" data-icon="
+...#...
+..###..
+.#####.
+#######
+.#####.
+..###..
+...#..."></div>
+          <h3>다르게 봅니다</h3>
+          <p>익숙한 규칙과 흔한 소재를 한 번 뒤집어 봅니다. 같은 재료에서도 아직 없던 놀이가 나옵니다.</p>
+        </article>
+        <article class="card reveal" style="--d:1">
+          <div class="icon" data-icon="
+###....
+###.#..
+##.....
+..#..#.
+.....#.
+...#...
+......#"></div>
+          <h3>작게 만들어 해봅니다</h3>
+          <p>생각은 작은 형태로 먼저 만들어 직접 플레이합니다. 해봐야 알 수 있는 재미를 믿습니다.</p>
+        </article>
+        <article class="card reveal" style="--d:2">
+          <div class="icon" data-icon="
+.#####.
+.......
+#######
+.......
+.#####.
+.......
+#######"></div>
+          <h3>오래 남깁니다</h3>
+          <p>소금은 상하지 않습니다. 한 번 하고 잊히기보다, 시간이 지나도 다시 손이 가는 게임을 만들고 싶습니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="box reveal">
+        <div class="label">Contact</div>
+        <h2>함께 이야기해요</h2>
+        <p class="muted">게임 이야기, 협업 제안, 그냥 인사도 메일로 편하게 보내주세요.</p>
+        <span class="mail" id="email">rhythm.nacl@gmail.com</span>
+        <div class="actions">
+          <button class="btn copy-btn" id="copy" type="button">
+            <span class="idle">주소 복사</span><span class="ok">복사했어요 ✓</span>
+          </button>
+          <a class="btn ghost" href="mailto:rhythm.nacl@gmail.com">메일 쓰기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top" data-scroll aria-label="맨 위로">
+      <svg class="logo" viewBox="4 2 8 13" aria-hidden="true"><use href="#nacl-mark"/></svg>
+      <span>NaCl Studio</span>
+    </a>
+    <span>© 2026 NaCl Studio. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // pixel icons
+  document.querySelectorAll(".icon[data-icon]").forEach(function (el) {
+    var rows = el.getAttribute("data-icon").trim().split("\n");
+    var k = 0;
+    rows.forEach(function (line) {
+      var r = document.createElement("div");
+      r.className = "r";
+      line.trim().split("").forEach(function (ch) {
+        var p = document.createElement("span");
+        p.className = "p" + (ch === "#" ? " on" : "");
+        if (ch === "#") { p.style.setProperty("--k", k++); }
+        r.appendChild(p);
+      });
+      el.appendChild(r);
+    });
+    el.setAttribute("aria-hidden", "true");
+  });
+
+  // smooth in-page links
+  document.querySelectorAll("[data-scroll], .nav a, .brand").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var id = a.getAttribute("href");
+      if (!id || id.charAt(0) !== "#") return;
+      var t = document.querySelector(id);
+      if (!t) return;
+      e.preventDefault();
+      t.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    });
+  });
+
+  // reveal on scroll
+  var items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.18, rootMargin: "0px 0px -6% 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  // header state + progress
+  var header = document.querySelector(".site-header");
+  var bar = document.getElementById("progress");
+  var ticking = false;
+  function onScroll() {
+    var y = window.scrollY || document.documentElement.scrollTop;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    header.classList.toggle("scrolled", y > 8);
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
+  // cycle through the three readings, settle on 나크르
+  var rds = document.querySelectorAll(".rd");
+  if (rds.length && !reduce) {
+    var cur = 2, cycles = 0, started = false;
+    var box = document.querySelector(".readings");
+    function setOn(i) { rds.forEach(function (r, n) { r.classList.toggle("on", n === i); }); }
+    function step() {
+      cur = (cur + 1) % rds.length;
+      setOn(cur);
+      if (cur === 2) { cycles++; }
+      if (cycles < 2 || cur !== 2) { setTimeout(step, cur === 2 ? 3200 : 1800); }
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en, ob) {
+        if (en[0].isIntersecting && !started) { started = true; ob.disconnect(); setTimeout(step, 1600); }
+      }, { threshold: 0.5 }).observe(box);
+    }
+  }
+
+  // gentle pointer parallax on the logo
+  var stage = document.getElementById("stage");
+  if (stage && !reduce && matchMedia("(pointer: fine)").matches) {
+    var hero = document.querySelector(".hero");
+    hero.addEventListener("pointermove", function (e) {
+      var r = hero.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      stage.style.setProperty("--px", (x * 2).toFixed(3));
+      stage.style.setProperty("--py", (y * 2).toFixed(3));
+    });
+    hero.addEventListener("pointerleave", function () {
+      stage.style.setProperty("--px", 0);
+      stage.style.setProperty("--py", 0);
+    });
+  }
+
+  // drifting salt grains
+  var cv = document.getElementById("grains");
+  var ctx = cv.getContext("2d");
+  var w = 0, h = 0, parts = [], col = "#8fb9e6", running = false, last = 0, frameCount = 0;
+  function readCol() {
+    var v = getComputedStyle(document.documentElement).getPropertyValue("--grain").trim();
+    if (v) col = v;
+  }
+  function build() {
+    var r = cv.parentElement.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = r.width; h = r.height;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.max(14, Math.min(54, Math.round(w * h / 20000)));
+    parts = [];
+    for (var i = 0; i < n; i++) {
+      parts.push({
+        x: Math.random() * w, y: Math.random() * h,
+        s: Math.random() < 0.75 ? 3 : 4,
+        vy: 5 + Math.random() * 9, vx: -2 + Math.random() * 4,
+        ph: Math.random() * 6.28, sp: 0.4 + Math.random() * 0.6
+      });
+    }
+    draw(0);
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = col;
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      var a = 0.1 + 0.28 * (0.5 + 0.5 * Math.sin(t * 0.001 * p.sp * 2 + p.ph));
+      ctx.globalAlpha = a;
+      ctx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s);
+    }
+    ctx.globalAlpha = 1;
+  }
+  function tick(now) {
+    if (!running) return;
+    var dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      p.y += p.vy * dt; p.x += p.vx * dt;
+      if (p.y > h + 6) { p.y = -6; p.x = Math.random() * w; }
+      if (p.x < -6) p.x = w + 6; else if (p.x > w + 6) p.x = -6;
+    }
+    if ((frameCount++ % 90) === 0) readCol();
+    draw(now);
+    requestAnimationFrame(tick);
+  }
+  function start() { if (!running && !reduce) { running = true; last = performance.now(); requestAnimationFrame(tick); } }
+  function stop() { running = false; }
+  readCol(); build();
+  var rt;
+  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { readCol(); build(); }, 150); });
+  if (window.matchMedia) {
+    var mq = matchMedia("(prefers-color-scheme: dark)");
+    var re = function () { readCol(); draw(performance.now()); };
+    if (mq.addEventListener) mq.addEventListener("change", re);
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }).observe(cv.parentElement);
+  } else { start(); }
+
+  // copy email
+  var btn = document.getElementById("copy");
+  var emailEl = document.getElementById("email");
+  var timer;
+  btn.addEventListener("click", function () {
+    var text = emailEl.textContent.trim();
+    function done(ok) {
+      if (!ok) {
+        var range = document.createRange();
+        range.selectNodeContents(emailEl);
+        var sel = window.getSelection();
+        sel.removeAllRanges(); sel.addRange(range);
+        return;
+      }
+      btn.classList.add("done");
+      clearTimeout(timer);
+      timer = setTimeout(function () { btn.classList.remove("done"); }, 2200);
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } catch (e) { done(false); }
+  });
+})();
+</script>
+
+</body></html>
