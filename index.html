@@ -151,6 +151,17 @@
     .readings li:last-child b { color: var(--blue) }
     .about p { text-wrap: balance }
     .approach { background: var(--wash) }
+    .nooty { display: flex; align-items: center; gap: clamp(25px,4vw,64px); padding-block: clamp(68px,7vw,108px) }
+    .nooty img { width: clamp(94px,12vw,148px); height: auto; image-rendering: auto }
+    .nooty h2 { margin: 8px 0 10px }
+    .nooty p { max-width: 500px; color: var(--copy) }
+    .nooty .action { flex-shrink: 0; margin-left: auto; margin-top: 0; color: white }
+    .nooty .action svg { transform: rotate(-135deg) }
+    @media (max-width: 800px) {
+      .nooty { flex-wrap: wrap; justify-content: center; text-align: center; flex-direction: column }
+      .nooty .action { margin-inline: auto }
+      .nooty .label { justify-content: center }
+    }
     .split {
       padding-block: 100px; display: grid; align-items: center;
       grid-template-columns: 44% 49%; justify-content: space-between;
@@ -319,6 +330,7 @@
       <nav id="nav" aria-label="주요 메뉴">
         <a href="#about">스튜디오</a>
         <a href="#approach">제작 방식</a>
+        <a href="/nootynamu/">노티나무</a>
         <a href="#contact">문의하기</a>
       </nav>
       <div class="networks">
@@ -399,6 +411,16 @@
           </li>
         </ol>
       </div>
+    </section>
+
+    <section class="nooty wrap" aria-labelledby="nooty-title">
+      <img src="/nootynamu/icon.svg" width="148" height="148" alt="" loading="lazy">
+      <div>
+        <div class="label">Android App</div>
+        <h2 id="nooty-title">노티나무</h2>
+        <p>필요한 순간에 화면 위에 붙는 메모 한 장.<br>할 일을 적고, 확인했다면 위로 밀어 떼어 보세요.</p>
+      </div>
+      <a class="action" href="/nootynamu/">앱 소개와 다운로드 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </section>
 
     <section id="contact" class="contact">

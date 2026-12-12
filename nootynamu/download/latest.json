@@ -1,0 +1,12 @@
+{
+  "name": "노티나무",
+  "version": "0.3.0",
+  "versionCode": 38,
+  "channel": "beta",
+  "platform": "Android",
+  "minSdk": 26,
+  "size": 5456060,
+  "sha256": "f4f2b39a45ffac4093ae31fd1ee6662ab1d1c5df35cc38181538ddb73cad8b09",
+  "url": "https://n-salt.github.io/nootynamu/download/NootyNamu-0.3.0-beta.apk",
+  "guide": "https://n-salt.github.io/nootynamu/guide/"
+}

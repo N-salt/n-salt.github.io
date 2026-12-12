@@ -5,20 +5,67 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171719">
   <title>노티나무 일정 공유</title>
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/nootynamu/icon.svg">
   <style>
     :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #111113; color: #f4f1e8; }
     body { margin: 0; min-height: 100vh; display: grid; place-items: center; }
     main { box-sizing: border-box; width: min(100% - 32px, 440px); padding: 28px; border: 1px solid #303034; border-radius: 24px; background: #1b1b1f; }
     h1 { margin: 0 0 12px; font-size: 1.4rem; }
     p { color: #b9b8c0; line-height: 1.6; }
-    #status { margin-top: 24px; padding: 16px; border-radius: 14px; background: #25252a; }
+    #status { margin-top: 24px; padding: 16px; border-radius: 14px; background: #25252a; white-space: pre-wrap; overflow-wrap: anywhere; }
+    #when { display: block; margin-top: 12px; color: #a5a4ad; font-size: .9rem; }
+    #status { max-height: 46vh; overflow: auto; background:#ffe27a; color:#242316; line-height:1.65; }
+    a { color: #bcecc9; text-underline-offset: 4px; }
+    nav { display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top:24px; }
+    #open { background:#8ceca3; border-radius:14px; text-decoration:none; color:#142219; font-weight:700; padding:13px 19px; }
+    @media (prefers-color-scheme: light) {
+      :root { color-scheme:light; background:#f5f5f7; color:#17181b }
+      main { background:#fff; border-color:#d4d7d9 }
+      p,#when { color:#4c554e }
+      a { color:#205b33 }
+      #open { background:#216337; color:#fff }
+    }
   </style>
 </head>
 <body>
   <main>
     <h1>노티나무 일정 공유</h1>
-    <p>공유된 일정은 노티나무 앱에서 열어 바로 등록할 수 있어요.</p>
-    <div id="status" role="status">앱이 설치되어 있는데 이 페이지가 보인다면, 링크를 다시 눌러 앱에서 열어 주세요.</div>
+    <p>내용과 시간을 확인하고 앱에서 받을지 선택하세요.</p>
+    <div id="status" role="status">공유된 일정 정보를 확인하고 있어요.</div>
+    <time id="when"></time>
+    <nav><a id="open" hidden>앱에서 열기</a><a href="/nootynamu/#download">노티나무 다운로드</a></nav>
   </main>
+  <script>
+    (() => {
+      const status = document.getElementById('status');
+      const when = document.getElementById('when');
+      const fragment = new URLSearchParams(location.hash.slice(1));
+      const encoded = fragment.get('d');
+      if (!encoded) {
+        status.textContent = '일정 정보가 링크에 없습니다. 노티나무에서 공유된 링크를 다시 열어 주세요.';
+        return;
+      }
+      try {
+        if (encoded.length > 12000 || !/^[a-zA-Z0-9_-]+$/.test(encoded)) throw new Error('invalid')
+        const base64 = encoded.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - encoded.length % 4) % 4);
+        const bytes = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+        const schedule = JSON.parse(new TextDecoder().decode(bytes));
+        if (schedule.v !== 1 || typeof schedule.t !== 'string' || !Number.isFinite(schedule.at)) throw new Error('invalid');
+        if (schedule.at <= 0 || schedule.at > 8640000000000000 || schedule.t.length > 6000) throw new Error('invalid')
+        status.textContent = schedule.t;
+        when.dateTime = new Date(schedule.at).toISOString()
+        when.textContent = new Date(schedule.at).toLocaleString('ko-KR') + (schedule.at <= Date.now() ? ' · 지난 일정' : '');
+        if (schedule.at > Date.now()) {
+          const open = document.getElementById('open')
+          open.href = 'nootynamu://share?d=' + encodeURIComponent(encoded)
+          open.hidden = false
+        }
+      } catch (_) {
+        status.textContent = '공유된 일정 정보를 읽을 수 없어요. 노티나무에서 다시 공유해 주세요.';
+      }
+    })();
+  </script>
 </body>
 </html>
